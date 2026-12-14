@@ -129,7 +129,7 @@ func (a *Action) loadConfig() *rai.Config {
 	profile := a.getString("profile")
 	if err := rai.LoadConfigFile(fname, profile, &cfg); err != nil {
 		fmt.Fprintf(os.Stderr, "\n")
-		fatal(strings.TrimRight(err.Error(), "\r\n"))
+		fatal("%s", strings.TrimRight(err.Error(), "\r\n"))
 	}
 	host := a.getString("host")
 	if host != "" {
@@ -499,7 +499,7 @@ func loadModel(cmd *cobra.Command, args []string) {
 	database, fname := args[0], args[1]
 	r, err := os.Open(fname)
 	if err != nil {
-		fatal(err.Error())
+		fatal("%s", err.Error())
 	}
 	action := newAction(cmd)
 	mname := action.getString("model")
@@ -527,7 +527,7 @@ func loadModels(cmd *cobra.Command, args []string) {
 		name := filepath.Join(prefix, baseSansExt(arg))
 		r, err := os.Open(arg)
 		if err != nil {
-			fatal(err.Error())
+			fatal("%s", err.Error())
 		}
 		models[name] = r
 	}
@@ -555,7 +555,7 @@ func getQuerySource(action *Action, args []string) string {
 	}
 	var err error
 	if source, err = readFile(fname); err != nil {
-		fatal(err.Error())
+		fatal("%s", err.Error())
 	}
 	return source
 }
@@ -671,7 +671,7 @@ func loadCSV(cmd *cobra.Command, args []string) {
 	}
 	r, err := os.Open(fname)
 	if err != nil {
-		fatal(err.Error())
+		fatal("%s", err.Error())
 	}
 	opts := getCSVOptions(action)
 	if engine == "" {
@@ -693,7 +693,7 @@ func loadJSON(cmd *cobra.Command, args []string) {
 	}
 	data, err := os.Open(fname)
 	if err != nil {
-		fatal(err.Error())
+		fatal("%s", err.Error())
 	}
 	engine := action.getString("engine")
 	if engine == "" {
